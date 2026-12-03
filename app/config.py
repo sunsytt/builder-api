@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     npm_install_timeout: int = 900
     astro_build_timeout: int = 300
     keep_last_builds: int = 20
+    api_key: str = ""
 
 
 @lru_cache

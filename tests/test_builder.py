@@ -275,3 +275,19 @@ def test_full_build_without_templates_keeps_original_article_markup():
     article_tag = html.split("<article")[1].split(">")[0]
     assert "themed" not in article_tag and "style=" not in article_tag  # diseño original intacto
     assert '<aside class="bloque bloque-nota">' in html  # los bloques funcionan igual sin plantilla
+
+def test_api_key_is_required_when_configured(monkeypatch):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "api_key", "secreta")
+    assert client.post("/build", json={}).status_code == 401
+    assert client.post("/build", json={}, headers={"X-API-Key": "mala"}).status_code == 401
+    assert client.get("/artifacts/20240101-000000-abcdef/blog.zip").status_code == 401
+    # con la clave correcta pasa la autenticación (y ya falla por otra cosa: 404 / 422)
+    ok = {"X-API-Key": "secreta"}
+    assert client.get("/artifacts/20240101-000000-abcdef/blog.zip", headers=ok).status_code == 404
+    assert client.post("/build", json={}, headers=ok).status_code == 422
+    assert client.get("/health").status_code == 200
+
+
+def test_no_key_configured_allows_local_use():
+    assert client.get("/artifacts/20240101-000000-abcdef/blog.zip").status_code == 404
