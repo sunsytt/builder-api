@@ -1,0 +1,44 @@
+{
+  "title": "Sobre mí",
+  "metaDescription": "Katia, estudiante de la UPChiapas especializada en desarrollo Frontend, autora de Frontend Diary.",
+  "introParagraphs": [
+    "Soy Katia, estudiante de la Universidad Politécnica de Chiapas. Me especializo en desarrollo Frontend.",
+    "Frontend Diary es donde documento lo que aprendo en el camino — desde el trabajo diario en Funlish hasta experimentos por mi cuenta, como aprender desarrollo Android desde cero."
+  ],
+  "timelineTitle": "Línea de tiempo",
+  "timeline": [
+    {
+      "date": "2025",
+      "title": "Estructura de Datos",
+      "description": "Prácticas con arreglos en Java partiendo de diagramas de clases UML."
+    },
+    {
+      "date": "2025–2026",
+      "title": "Funlish",
+      "description": "Desarrollo del frontend de estudiante en equipo de cuatro: motor de juego, timers, progreso y panel de perfil."
+    },
+    {
+      "date": "2026",
+      "title": "Android desde cero",
+      "description": "Aprendiendo Kotlin y Retrofit construyendo una app buscadora de novelas por mi cuenta."
+    },
+    {
+      "date": "2026",
+      "title": "App de lista de tareas",
+      "description": "App Android para la materia de móviles hecha con Jetpack Compose y StateFlow, con arquitectura MVVM (UI y ViewModel). Organiza las tareas por categorías (Estudios, Trabajo, Personal y Hogar) en tarjetas con color según la prioridad y un botón flotante para agregar notas."
+    },
+    {
+      "date": "2026",
+      "title": "Frontend Diary",
+      "description": "Este sitio: Astro, Tailwind y SEO técnico, documentando lo que voy aprendiendo."
+    }
+  ],
+  "learningTitle": "Aprendiendo ahora",
+  "learningNow": [
+    "Kotlin",
+    "Android SDK",
+    "Retrofit",
+    "Jetpack Compose",
+    "StateFlow"
+  ]
+}

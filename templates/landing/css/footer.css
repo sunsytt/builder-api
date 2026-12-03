@@ -1,0 +1,14 @@
+/* Pie de página */
+
+footer {
+  padding: 28px 0;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}

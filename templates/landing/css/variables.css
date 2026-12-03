@@ -1,0 +1,48 @@
+/* Colores y temas (claro / oscuro) */
+
+:root {
+  --bg: #f6f5f1;
+  --sky: #b9d5df;
+  --sky2: #9cc0cd;
+  --ink: #17283a;
+  --muted: #4e6376;
+  --card: #fff;
+  --line: #dde3e5;
+  --btn: #17283a;
+  --btntext: #f6f5f1;
+  --pebble: #e9eef0;
+  --stone: #8a98a1;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1b26;
+    --sky: #1c3a4b;
+    --sky2: #2a5266;
+    --ink: #eaf1f4;
+    --muted: #a3b6c2;
+    --card: #16293a;
+    --line: #26394a;
+    --btn: #eaf1f4;
+    --btntext: #0f1b26;
+    --pebble: #243a4b;
+    --stone: #5d7484;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1b26;
+  --sky: #1c3a4b;
+  --sky2: #2a5266;
+  --ink: #eaf1f4;
+  --muted: #a3b6c2;
+  --card: #16293a;
+  --line: #26394a;
+  --btn: #eaf1f4;
+  --btntext: #0f1b26;
+  --pebble: #243a4b;
+  --stone: #5d7484;
+}

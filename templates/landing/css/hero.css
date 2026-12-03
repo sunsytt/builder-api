@@ -1,0 +1,110 @@
+/* Portada y escena decorativa */
+
+.hero {
+  background: linear-gradient(180deg, var(--sky), var(--sky2));
+  overflow: hidden;
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 24px;
+  align-items: end;
+  min-height: 520px;
+  padding-top: 64px;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  max-width: 12ch;
+}
+
+.hero p {
+  max-width: 46ch;
+  color: var(--ink);
+  font-size: 1.1rem;
+  margin: 20px 0 28px;
+}
+
+.hero .actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 64px;
+}
+
+.scene {
+  position: relative;
+  height: 420px;
+}
+
+.floor {
+  position: absolute;
+  left: -40px;
+  right: -40px;
+  bottom: 0;
+  height: 70px;
+  background: var(--bg);
+  opacity: .55;
+}
+
+.s {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.s1 {
+  width: 190px;
+  height: 170px;
+  left: 30px;
+  bottom: 60px;
+  background: var(--pebble);
+  border-radius: 48% 52% 46% 54%;
+}
+
+.s2 {
+  width: 130px;
+  height: 110px;
+  left: 60px;
+  bottom: 210px;
+  background: var(--bg);
+  border-radius: 50%;
+}
+
+.s3 {
+  width: 92px;
+  height: 92px;
+  right: 40px;
+  bottom: 60px;
+  background: var(--sky2);
+  border: 6px solid var(--bg);
+}
+
+.s4 {
+  width: 10px;
+  height: 300px;
+  right: 150px;
+  bottom: 62px;
+  background: var(--ink);
+  border-radius: 6px;
+}
+
+.s5 {
+  width: 110px;
+  height: 62px;
+  right: 100px;
+  bottom: 340px;
+  background: var(--stone);
+  border-radius: 60px 60px 10px 10px;
+}
+
+.stem {
+  position: absolute;
+  width: 6px;
+  height: 150px;
+  left: 150px;
+  bottom: 210px;
+  background: var(--stone);
+  border-radius: 3px;
+  transform: rotate(14deg);
+}

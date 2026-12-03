@@ -1,0 +1,42 @@
+/* Móvil y movimiento reducido */
+
+@media (max-width: 760px) {
+  nav {
+    display: none;
+  }
+  .hero .wrap,
+  .split,
+  .contact .box,
+  .tech {
+    grid-template-columns: 1fr;
+  }
+  .scene {
+    height: 300px;
+    order: -1;
+    margin-top: -20px;
+  }
+  .s4 {
+    height: 200px;
+  }
+  .s5 {
+    bottom: 240px;
+  }
+  .s2 {
+    bottom: 150px;
+  }
+  .stem {
+    bottom: 150px;
+  }
+  .split .text {
+    padding: 32px 24px;
+  }
+  section {
+    padding: 64px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,60 @@
+/* Sección Sobre mí */
+
+section {
+  padding: 88px 0;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.split .text {
+  padding: 48px;
+}
+
+.split .text h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  margin-bottom: 20px;
+}
+
+.split .text p {
+  color: var(--muted);
+  max-width: 52ch;
+  margin: 0 0 14px;
+}
+
+.split .art {
+  background: linear-gradient(160deg, var(--sky), var(--sky2));
+  min-height: 320px;
+  position: relative;
+}
+
+.split .art .s {
+  background: var(--bg);
+}
+
+.a1 {
+  width: 150px;
+  height: 150px;
+  left: 22%;
+  bottom: 24%;
+}
+
+.a2 {
+  width: 100px;
+  height: 100px;
+  left: 46%;
+  bottom: 24%;
+  background: var(--pebble) !important;
+}
+
+.a3 {
+  width: 60px;
+  height: 60px;
+  left: 22%;
+  bottom: calc(24% + 150px);
+  background: var(--stone) !important;
+}

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProjectCard from '@components/ProjectCard.astro';
+import projectsData from '../data/projects.json';
+
+// La lista sale de src/data/projects.json, que el Builder genera desde el CMS.
+const projects = projectsData.map(({ featured, ...project }) => project);
+---
+
+<BaseLayout
+  title="Proyectos"
+  description="Proyectos : Funlish, plataforma gamificada de inglés, y una app Android para buscar novelas."
+>
+  <h1 class="text-3xl font-bold">Proyectos</h1>
+  <p class="mt-2 text-text-secondary">Lo que he construido, con el rol que jugué y lo que aprendí en cada uno.</p>
+
+  <div class="mt-8 grid gap-6 md:grid-cols-2">
+    {projects.map((project) => <ProjectCard {...project} />)}
+  </div>
+</BaseLayout>

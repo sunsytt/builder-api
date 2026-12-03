@@ -1,0 +1,38 @@
+/* Sección de contacto */
+
+.contact {
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+
+.contact .box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.links {
+  display: grid;
+  gap: 12px;
+}
+
+.links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+  background: var(--bg);
+}
+
+.links a span {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.links a:hover {
+  border-color: var(--ink);
+}
