@@ -7,7 +7,7 @@ from pathlib import Path
 
 from app.config import Settings
 from app.exceptions import BuildError
-from app.schemas import FONT_STACKS, AboutIn, BuildPayload, ContactIn, PostIn, ProjectIn, TemplateIn
+from app.schemas import FONT_STACKS, AboutIn, BuildPayload, ContactIn, PostIn, ProjectIn, TemplateIn, LandingIn
 
 _TEMPLATE_IGNORE = shutil.ignore_patterns("node_modules", "dist", ".astro")
 
@@ -87,6 +87,13 @@ def contact_to_json(contact: ContactIn | None) -> dict | None:
         "links": [{"label": link.label, "url": link.url} for link in contact.links],
     }
 
+def skills_to_json(landing: LandingIn | None, about: AboutIn | None) -> dict:
+    groups = [g for g in (landing.tech_groups if landing else []) if not g.is_learning_now]
+    learning = next((g for g in (landing.tech_groups if landing else []) if g.is_learning_now), None)
+    return {
+        "groups": [{"title": g.name, "items": g.items} for g in groups if g.items],
+        "learningNow": (about.learning_now if about and about.learning_now else (learning.items if learning else [])),
+    }
 
 def template_style(template: TemplateIn) -> str:
     """Variables CSS de una plantilla (se aplican en línea al <article>). Todo viene validado."""
@@ -141,12 +148,15 @@ def _run(command: list[str], cwd: Path, timeout: int, env: dict | None = None) -
         tail = "\n".join((result.stdout + "\n" + result.stderr).strip().splitlines()[-40:])
         raise BuildError(f"Falló '{' '.join(command)}' (código {result.returncode}).", log=tail)
 
+def blog_template_name(design: str) -> str:
+    return "blog-journal" if design == "journal" else "blog"
 
 class BlogRenderer:
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings, design: str = "base"):
         self.settings = settings
-        self.template_dir = settings.templates_dir / "blog"
-        self.workdir = settings.workspace_dir / "blog"
+        name = blog_template_name(design)
+        self.template_dir = settings.templates_dir / name
+        self.workdir = settings.workspace_dir / name
 
     def ensure_dependencies(self) -> bool:
         """Instala las dependencias de npm una sola vez. Devuelve True si tuvo que instalarlas."""
@@ -182,6 +192,7 @@ class BlogRenderer:
         data_dir = self.workdir / "src" / "data"
         _write_json(data_dir / "projects.json", projects_to_json(payload.projects))
         _write_json(data_dir / "templates.json", templates)
+        _write_json(data_dir / "skills.json", skills_to_json(payload.landing, payload.about))
         _write_json(data_dir / "about.json", about_to_json(payload.about))
         metrics = (
             {"script": payload.blog.metrics_script_url, "blogId": payload.blog.id}

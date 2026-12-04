@@ -301,3 +301,21 @@ def test_metrics_script_is_written_for_the_blog_and_validated():
         with pytest.raises(Exception):
             BlogIn(id=3, name="B", slug="b", metrics_script_url=bad)
     assert BlogIn(id=3, name="B", slug="b").metrics_script_url is None
+
+
+def test_landing_journal_renders_with_cms_data(tmp_path):
+    dest = tmp_path / "landing"
+    projects = [{"title": "Funlish", "description": "Plataforma", "technologies": ["React"]}]
+    data = payload(blog={**BLOG, "design": "journal"}, projects=projects)
+    warnings: list[str] = []
+    LandingRenderer(get_settings(), "journal").build(BuildPayload(**data), dest, warnings)
+    html = (dest / "index.html").read_text(encoding="utf-8")
+    assert "Interfaces &lt;claras&gt;" in html and "Funlish" in html
+    assert 'href="https://ejemplo.com"' in html and 'href="mailto:a@b.com"' in html
+    assert (dest / "css").is_dir() and (dest / "js").is_dir() and (dest / "img").is_dir()
+    assert warnings == []
+
+
+def test_blog_design_rejects_unknown_value():
+    with pytest.raises(Exception):
+        BuildPayload(**payload(blog={**BLOG, "design": "otro"}))

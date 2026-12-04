@@ -19,7 +19,8 @@ FONT_STACKS = {
     "Sistema": "system-ui, -apple-system, 'Segoe UI', sans-serif",
 }
 FontName = Literal["Poppins", "Inter", "Lora", "Merriweather", "Playfair Display", "Georgia", "Sistema"]
-
+DESIGNS = ("base", "journal")
+Design = Literal["base", "journal"]
 
 class BlogIn(BaseModel):
     id: int
@@ -28,6 +29,7 @@ class BlogIn(BaseModel):
     description: str = ""
     site_url: str | None = None
     default_template: str | None = Field(default=None, pattern=SLUG_PATTERN)
+    design: Design = "base"  # diseño del blog y de la landing
     metrics_script_url: str | None = Field(default=None, pattern=r"^https?://[^\s\"'<>]+$")
 
 class PostIn(BaseModel):
