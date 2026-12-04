@@ -1,0 +1,29 @@
+---
+// Una página por artículo; calcula anterior/siguiente y los más recientes.
+import { getCollection } from 'astro:content';
+import BlogLayout from '@layouts/BlogLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf()
+  );
+  const newest = [...posts].reverse();
+
+  return posts.map((post, index) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      prevPost: posts[index - 1],
+      nextPost: posts[index + 1],
+      recent: newest.filter((p) => p.slug !== post.slug).slice(0, 3),
+    },
+  }));
+}
+
+const { post, prevPost, nextPost, recent } = Astro.props;
+const { Content, headings } = await post.render();
+---
+
+<BlogLayout post={post} headings={headings} prevPost={prevPost} nextPost={nextPost} recent={recent}>
+  <Content />
+</BlogLayout>

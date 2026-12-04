@@ -1,0 +1,84 @@
+---
+// ProjectFlip.astro
+// Tarjeta de proyecto: al hacer clic en la imagen gira y muestra, en lugar de la imagen,
+// de qué trata el proyecto. Se controla desde el script de la página de proyectos.
+interface Props {
+  title: string;
+  summary: string;
+  meta?: string;
+  badge: string;
+  tone: 'blush' | 'butter' | 'sky' | 'sage';
+  pattern?: 'p-dots' | 'p-check' | 'p-stripe';
+  image?: string;
+  description: string;
+  role?: string;
+  learnings?: string;
+  technologies: string[];
+  repoUrl?: string;
+}
+
+const { title, summary, meta, badge, tone, pattern = 'p-dots', image, description, role, learnings, technologies, repoUrl } = Astro.props;
+const tones = { blush: 'bg-blush', butter: 'bg-butter', sky: 'bg-sky', sage: 'bg-sage' };
+---
+
+<article class="flip" data-flip data-reveal>
+  <div class="stage">
+    <div class="card">
+      <button
+        type="button"
+        class:list={['face front relative border-2 border-azure p-4 text-left', tones[tone]]}
+        aria-expanded="false"
+        aria-label={`Ver de qué trata ${title}`}
+      >
+        {
+          image ? (
+            <img src={image} alt="" loading="lazy" class="h-full w-full rounded-2xl object-cover" />
+          ) : (
+            <span class:list={['grid h-full w-full place-items-center rounded-2xl', pattern]}>
+              <span class="grid h-24 w-24 place-items-center rounded-full border-2 border-azure bg-cream font-heading text-4xl text-ink">
+                {title.charAt(0)}
+              </span>
+            </span>
+          )
+        }
+        <span class="absolute right-3 top-3 rotate-6 rounded-full border-2 border-cream bg-rose px-3 py-1 text-xs font-semibold text-cream">{badge}</span>
+        <span class="absolute bottom-7 left-1/2 -translate-x-1/2 rounded-full bg-cream/90 px-3 py-1 text-xs font-medium text-ink">Clic para ver más ↻</span>
+      </button>
+
+      <div class:list={['face back flex flex-col gap-3 overflow-y-auto border-2 border-azure p-5 text-sm', tones[tone]]}>
+        <p class="text-xs font-semibold uppercase tracking-widest">De qué trata</p>
+        <p class="text-ink">{description}</p>
+        {role && <p><span class="font-semibold">Mi rol: </span>{role}</p>}
+        {learnings && <p><span class="font-semibold">Qué aprendí: </span>{learnings}</p>}
+        <ul class="flex flex-wrap gap-2">
+          {technologies.map((t) => <li class="rounded-full border border-azure bg-cream/70 px-2.5 py-0.5 text-xs">{t}</li>)}
+        </ul>
+        <div class="mt-auto flex items-center justify-between pt-2">
+          <button type="button" class="close rounded-full bg-azure px-4 py-1.5 text-xs font-medium text-ink">← Volver</button>
+          {repoUrl && <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="text-xs font-medium underline underline-offset-4">Ver repositorio</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 text-center">
+    <h3 class="text-xl">{title}</h3>
+    <p class="mt-1 text-sm text-text-secondary">{summary}</p>
+    {meta && <p class="mt-1 text-sm font-medium text-ink">{meta}</p>}
+  </div>
+</article>
+
+<style>
+  .stage { position: relative; aspect-ratio: 4 / 5; perspective: 1200px; }
+  .card { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.6s ease; }
+  .is-flipped .card { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; width: 100%; border-radius: 1.5rem; backface-visibility: hidden; }
+  .back { transform: rotateY(180deg); }
+  /* Solo la cara visible recibe foco; cambian a mitad del giro */
+  .front, .back { transition: visibility 0s linear 0.3s; }
+  .back { visibility: hidden; }
+  .is-flipped .back { visibility: visible; transition-delay: 0s; }
+  .is-flipped .front { visibility: hidden; }
+  .flip:not(.is-flipped) .front { transition-delay: 0s; }
+  @media (prefers-reduced-motion: reduce) { .card, .front, .back { transition: none; } }
+</style>

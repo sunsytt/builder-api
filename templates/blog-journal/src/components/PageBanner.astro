@@ -1,0 +1,27 @@
+---
+// PageBanner.astro
+// Banner superior de las páginas del menú: imagen de fondo (opcional) con una capa
+// clara encima para que el texto se lea, título centrado y una franja con patrón abajo.
+interface Props {
+  title: string;
+  text?: string;
+  pattern?: 'p-dots' | 'p-check' | 'p-stripe';
+  image?: string; // ruta dentro de /public, p. ej. /images/banners/blog.jpg
+}
+
+const { title, text, pattern = 'p-dots', image } = Astro.props;
+---
+
+<section
+  class="relative isolate overflow-hidden bg-blush/40 bg-cover bg-center"
+  style={image ? `background-image: url('${image}')` : undefined}
+>
+  {/* Capa para dar contraste: sube el número (/85) para suavizar la imagen o bájalo (/50) para verla más */}
+  {image && <div class="absolute inset-0 -z-10 bg-cream/70" aria-hidden="true"></div>}
+
+  <div class="container-page py-14 text-center md:py-24">
+    <h1 class="text-4xl md:text-6xl">{title}</h1>
+    {text && <p class="mx-auto mt-4 max-w-prose text-night">{text}</p>}
+  </div>
+  <div class={`h-10 border-y-2 border-night ${pattern}`} aria-hidden="true"></div>
+</section>

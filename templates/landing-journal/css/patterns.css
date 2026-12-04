@@ -1,0 +1,23 @@
+/* Patrones de fondo (solo CSS, sin imágenes) */
+
+.p-dots {
+  background:
+    radial-gradient(circle, var(--blush) 5px, transparent 6px) 0 0 / 32px 32px,
+    radial-gradient(circle, var(--blush) 5px, transparent 6px) 16px 16px / 32px 32px,
+    var(--butter);
+}
+
+.p-check {
+  background:
+    repeating-linear-gradient(90deg, rgba(166, 194, 97, 0.45) 0 22px, transparent 22px 66px),
+    repeating-linear-gradient(0deg, rgba(166, 194, 97, 0.45) 0 22px, transparent 22px 66px),
+    repeating-linear-gradient(90deg, rgba(168, 138, 237, 0.5) 0 44px, transparent 44px 66px) 22px 0,
+    repeating-linear-gradient(0deg, rgba(168, 138, 237, 0.5) 0 44px, transparent 44px 66px) 0 22px,
+    #fbf9ef;
+}
+
+.p-stripe {
+  background:
+    radial-gradient(circle, var(--rose) 3px, transparent 4px) 51px 0 / 68px 22px,
+    repeating-linear-gradient(90deg, var(--sage) 0 34px, var(--cream) 34px 68px);
+}

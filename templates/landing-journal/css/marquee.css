@@ -1,0 +1,33 @@
+/* Marquesinas de texto */
+
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 12px 0;
+  font: 600 1rem Fraunces, serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-block: 2px solid var(--night);
+}
+
+.marquee.dark {
+  background: var(--night);
+  color: var(--cream);
+}
+
+.marquee.soft {
+  background: var(--teal);
+}
+
+.marquee .track {
+  display: inline-block;
+  animation: scroll-x 28s linear infinite;
+}
+
+.marquee span {
+  padding-right: 2.2em;
+}
+
+@keyframes scroll-x {
+  to { transform: translateX(-50%); }
+}

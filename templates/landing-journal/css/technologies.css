@@ -1,0 +1,78 @@
+/* Tecnologías */
+
+.panel {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 8px 8px;
+  background: var(--night);
+  border-radius: 18px;
+}
+
+/* Borde festoneado superior */
+.panel::before {
+  content: "";
+  display: block;
+  height: 16px;
+  background: radial-gradient(circle at 12px 0, var(--cream) 9px, transparent 10px) 0 0 / 24px 16px repeat-x;
+}
+
+.panel h2 {
+  color: var(--cream);
+  text-align: center;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 6px 0 14px;
+}
+
+.tech {
+  list-style: none;
+  margin: 0;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+  background: var(--cream);
+  border-radius: 12px;
+}
+
+.tech-card {
+  border: 2px solid var(--night);
+  border-radius: 10px;
+  padding: 14px 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tech-card .logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--night);
+}
+
+.tech-card .logo img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.tech-card small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.74rem;
+  opacity: 0.8;
+}
+
+.tech-card:hover,
+.tech-card:first-child {
+  background: var(--night);
+  color: var(--cream);
+}

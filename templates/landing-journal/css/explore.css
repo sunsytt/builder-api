@@ -1,0 +1,83 @@
+/* Explora: barra de temas */
+
+.explore-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font: 600 1.1rem Fraunces, serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.explore-title svg {
+  width: 18px;
+  fill: var(--rose);
+}
+
+.explore-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  background: var(--white);
+  border: 2px solid var(--night);
+  border-radius: 999px;
+  padding: 24px 44px;
+  box-shadow: 8px 8px 0 var(--blush);
+}
+
+.topic {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.topic .thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid var(--night);
+  transition: transform 0.2s;
+}
+
+.topic:hover .thumb {
+  transform: translateY(-5px) scale(1.05);
+}
+
+.topic svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.topic .badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: var(--cream);
+  font-size: 0.75rem;
+}
+
+.explore-or {
+  font-weight: 700;
+}

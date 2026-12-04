@@ -1,0 +1,23 @@
+---
+// Cover.astro
+// Imagen de portada: usa `heroImage` (ruta en /public, p. ej. /images/foto.jpg)
+// y, si el artículo no tiene, cae a uno de los patrones de la landing.
+import { patternFor } from '../lib/utils';
+
+interface Props {
+  src?: string;
+  alt?: string;
+  title?: string;
+  class?: string;
+}
+
+const { src, alt = '', title = '', class: className = '' } = Astro.props;
+---
+
+{
+  src ? (
+    <img src={src} alt={alt} loading="lazy" class:list={['object-cover', className]} />
+  ) : (
+    <div class:list={[patternFor(title), className]} aria-hidden="true" />
+  )
+}

@@ -1,0 +1,84 @@
+---
+// BaseLayout.astro
+// Layout raíz de todo el sitio. Aquí van las etiquetas que TODA página
+// necesita: viewport, favicon, preload de fuentes críticas y el head SEO.
+// Navbar y Footer se incluyen aquí directamente (no por slot) para que
+// ninguna página pueda olvidarlos por accidente.
+
+import SEO from '@components/SEO.astro';
+import Navbar from '@components/Navbar.astro';
+import Footer from '@components/Footer.astro';
+import PageBanner from '@components/PageBanner.astro';
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  publishedDate?: Date;
+  tags?: string[];
+  bannerTitle?: string;
+  bannerText?: string;
+  bannerPattern?: 'p-dots' | 'p-check' | 'p-stripe';
+  bannerImage?: string;
+}
+
+const { title, description, image, type, publishedDate, tags, bannerTitle, bannerText, bannerPattern, bannerImage } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Preload de fuentes críticas para mejorar el LCP (Core Web Vitals) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <SEO
+      title={title}
+      description={description}
+      image={image}
+      type={type}
+      publishedDate={publishedDate}
+      tags={tags}
+    />
+    {site.metrics && <script is:inline defer src={site.metrics.script} data-blog={site.metrics.blogId}></script>}
+  </head>
+  <body class="bg-blush/50 lg:p-6">
+    <div class="mx-auto max-w-[1200px] overflow-clip bg-background lg:rounded-[2rem] lg:border-2 lg:border-azure">
+      <Navbar />
+      {bannerTitle && <PageBanner title={bannerTitle} text={bannerText} pattern={bannerPattern} image={bannerImage} />}
+      <main class="container-page py-4">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <script>
+      // Los elementos con data-reveal aparecen suavemente al entrar en pantalla.
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calm && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.remove('reveal-off');
+                io.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.15 }
+        );
+        items.forEach((el) => {
+          el.classList.add('reveal-off');
+          io.observe(el);
+        });
+      }
+    </script>
+  </body>
+</html>

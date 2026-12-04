@@ -1,0 +1,52 @@
+/* Contacto: círculos que redirigen al enlace */
+
+.circles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px 56px;
+}
+
+.circles a {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 130px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.circles .circle {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid var(--night);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.circles a:hover .circle {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 6px 0 var(--night);
+}
+
+.circles svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circles strong {
+  font: 600 1rem Fraunces, serif;
+}
+
+.circles small {
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
