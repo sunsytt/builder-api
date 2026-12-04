@@ -183,6 +183,12 @@ class BlogRenderer:
         _write_json(data_dir / "projects.json", projects_to_json(payload.projects))
         _write_json(data_dir / "templates.json", templates)
         _write_json(data_dir / "about.json", about_to_json(payload.about))
+        metrics = (
+            {"script": payload.blog.metrics_script_url, "blogId": payload.blog.id}
+            if payload.blog.metrics_script_url
+            else None
+        )
+        _write_json(data_dir / "site.json", {"metrics": metrics})
         _write_json(data_dir / "contact.json", contact_to_json(payload.contact))
         if payload.about is None:
             warnings.append("El blog no tiene página 'Sobre mí' en el CMS: se generó vacía.")

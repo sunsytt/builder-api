@@ -291,3 +291,13 @@ def test_api_key_is_required_when_configured(monkeypatch):
 
 def test_no_key_configured_allows_local_use():
     assert client.get("/artifacts/20240101-000000-abcdef/blog.zip").status_code == 404
+
+def test_metrics_script_is_written_for_the_blog_and_validated():
+    from app.schemas import BlogIn
+
+    ok = BlogIn(id=3, name="B", slug="b", metrics_script_url="https://m.example.com/beacon.js")
+    assert ok.metrics_script_url.endswith("/beacon.js")
+    for bad in ['javascript:alert(1)', 'https://x.com/a"onload="x', "https://x.com/a b"]:
+        with pytest.raises(Exception):
+            BlogIn(id=3, name="B", slug="b", metrics_script_url=bad)
+    assert BlogIn(id=3, name="B", slug="b").metrics_script_url is None

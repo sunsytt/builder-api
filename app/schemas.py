@@ -28,7 +28,7 @@ class BlogIn(BaseModel):
     description: str = ""
     site_url: str | None = None
     default_template: str | None = Field(default=None, pattern=SLUG_PATTERN)
-
+    metrics_script_url: str | None = Field(default=None, pattern=r"^https?://[^\s\"'<>]+$")
 
 class PostIn(BaseModel):
     title: str

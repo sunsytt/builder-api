@@ -9,6 +9,7 @@ import SEO from '@components/SEO.astro';
 import Navbar from '@components/Navbar.astro';
 import Footer from '@components/Footer.astro';
 import '../styles/global.css';
+import site from '../data/site.json';
 
 interface Props {
   title: string;
@@ -42,6 +43,7 @@ const { title, description, image, type, publishedDate, tags } = Astro.props;
       publishedDate={publishedDate}
       tags={tags}
     />
+    {site.metrics && <script is:inline defer src={site.metrics.script} data-blog={site.metrics.blogId}></script>}
   </head>
   <body>
     <Navbar />
