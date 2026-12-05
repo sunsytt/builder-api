@@ -1,104 +1,54 @@
-# API del Builder (generador)
+# builder-api
 
-Recibe el contenido del CMS y genera dos sitios estáticos: el **blog** (Astro) y la **landing** (HTML). Python + FastAPI, y Node.js para ejecutar `astro build`.
+Servicio que genera el sitio estático (blog y landing) a partir del contenido del CMS, usando Astro. Devuelve el resultado como `.zip` y/o lo publica en GitHub para servirlo con GitHub Pages.
 
-## Flujo
+## Stack
 
-```
-CMS ── POST /build (JSON) ──▶ Builder
-                               ├─ blog:    escribe src/content/blog/*.md y src/data/{projects,about,contact}.json
-                               │           en la plantilla de Astro y ejecuta `astro build`
-                               ├─ landing: rellena templates/landing/index.html.j2 (Jinja2)
-                               └─ empaqueta blog.zip y landing.zip
-CMS ◀── JSON con el resultado y las URLs de descarga
-```
+- Python + FastAPI (servicio HTTP)
+- Astro (generación del sitio estático)
+- Node.js / npm
+- Docker
 
-"Subir" a Vercel **no** pasa por el Builder: la interfaz descarga los `.zip` y los publica.
+## Arquitectura
 
-## Puesta en marcha
-
-Requisitos: Python 3.12 o 3.13 y **Node.js 18.20 o superior** (`node --version`).
-
-```bash
-python -m venv .venv && source .venv/Scripts/activate   # Git Bash en Windows; en Mac/Linux: .venv/bin/activate
-pip install -r requirements.txt
-python scripts/prepare.py        # instala las dependencias de npm del blog (solo una vez)
-uvicorn app.main:app --port 8001 --reload
-```
-
-Documentación interactiva: http://localhost:8001/docs
-
-## Conectarlo al CMS
-
-En el `.env` del CMS:
+- Escucha en el puerto **8001**.
+- Es **privado**: no se publica ningún puerto hacia internet. Solo `cms-api` lo llama, autenticándose con `BUILDER_API_KEY`.
+- Los `.zip` generados se guardan en un volumen de Docker, así que no hace falta S3.
 
 ```
-USE_MOCKS=false
-BUILDER_URL=http://localhost:8001
-HTTP_TIMEOUT_SECONDS=300
+cms-api ──(BUILDER_API_KEY)──▶ builder-api ──▶ Astro build ──▶ volumen con los .zip
 ```
 
-y reinicia el CMS. Después, `POST /api/build` con `{"blogId": 1}` en el CMS genera los sitios de verdad.
+## Variables de entorno
 
-**Importante:** el blog necesita `site_url` en el CMS (por ejemplo `PUT /api/blogs/1` con `{"site_url": "https://sunsytt.github.io"}`). Con ese valor el Builder arma el sitemap y las etiquetas canonical del blog y el enlace "Blog" de la landing. Sin él genera todo igual, pero avisa en `warnings`.
-
-## Endpoints
-
-| Método y ruta | Qué hace |
+| Variable | Descripción |
 |---|---|
-| `POST /build` | Genera blog y landing a partir del JSON del CMS |
-| `GET /artifacts/{buildId}/blog.zip` · `.../landing.zip` | Descarga cada sitio generado |
-| `GET /health` | Estado del servicio |
+| `BUILDER_API_KEY` | Clave compartida con `cms-api`; debe ser idéntica en ambos |
 
-Respuesta de `POST /build`:
-
-```json
-{
-  "status": "ok",
-  "buildId": "20261119-042538-7df397",
-  "blog": { "pages": 11, "publishedPosts": 6, "drafts": 0, "siteUrl": "https://sunsytt.github.io", "zipUrl": ".../blog.zip" },
-  "landing": { "hasBlogLink": true, "blogUrl": "https://sunsytt.github.io", "zipUrl": ".../landing.zip" },
-  "warnings": [],
-  "durationSeconds": 3.6
-}
-```
-
-Si falla `astro build`, responde `500` con `detail` y `log` (final de la salida de Astro). No se guarda ninguna generación a medias.
-
-## Qué viene del CMS y qué está en la plantilla
-
-| Sitio | Viene del CMS | Fijo en la plantilla |
-|---|---|---|
-| Blog | Artículos (los borradores no se publican), proyectos de **Inicio** y **Proyectos** (los de Inicio son los marcados `featured`), páginas **Sobre mí** y **Contacto**, URL del sitio | Hero, lista de tecnologías y llamada a la acción de Inicio; el formulario visual de Contacto; componentes, estilos y el SEO (autor, Open Graph) |
-| Landing | Todos los textos de `landing`, grupos de tecnologías, línea de tiempo, enlaces y el enlace al blog | Logo, menú y títulos de sección |
-
-Si el CMS aún no tiene la página **Sobre mí** o **Contacto**, el Builder genera esa página vacía ("Esta página aún no tiene contenido.") y lo avisa en `warnings`.
-
-Las plantillas están en `templates/`. Para cambiar el diseño, edítalas ahí: el Builder las copia en cada generación.
-
-## Pruebas
+## Desarrollo local
 
 ```bash
-pytest
+python -m venv .venv
+source .venv/Scripts/activate      # Git Bash en Windows
+pip install -r requirements.txt
+npm install
+uvicorn app.main:app --reload --port 8001
 ```
 
-Incluye una generación real de Astro (necesita Node y red la primera vez para `npm ci`).
+## Docker
 
-## Limitaciones conocidas
+El repo incluye `Dockerfile` y `.dockerignore`:
 
-- Las imágenes de los proyectos son rutas a `templates/blog/public/images/`; el CMS guarda solo la URL, no sube archivos.
-- `hero_image_url` de un artículo se omite (con aviso): el blog solo acepta imágenes locales en `heroImage`.
-- Una sola generación a la vez (comparten la carpeta de trabajo de Astro).
-- Se conservan las últimas 20 generaciones (`KEEP_LAST_BUILDS`).
-- Probado en Linux; en Windows no lo he podido probar.
+```bash
+cd ~/app/deploy
+docker compose up -d --build builder
+docker compose logs --tail 100 builder
+```
 
-## Plantillas, bloques y tamaños de letra
+La compilación de Astro necesita memoria: **mínimo 2 GB de RAM** (t3.small) y conviene agregar swap. Con 1 GB suele fallar.
 
-El CMS manda `templates` (colores, tipografías y medidas ya validados) y cada artículo trae `template` (slug); el blog trae
-`default_template`. El Builder escribe `src/data/templates.json` con las variables CSS `--a-*` ya armadas y
-`BlogLayout.astro` las pone en el `<article>` (clase `themed`). Sin plantilla, el artículo queda exactamente como el diseño original.
+## Problemas frecuentes
 
-- Los estilos viven en `templates/blog/src/styles/global.css`: `.themed`, `.bloque-*` (Nota, Consejo, Advertencia, Cita) y `.tam-s/.tam-g/.tam-xl`.
-- El panel (`cms-front`) replica esas reglas en `.apv` (`src/index.css`) para su vista previa: si cambias una, cambia la otra.
-- Las tipografías permitidas están en `app/schemas.py` (`FONT_STACKS`) y en el CMS (`app/models/schemas.py`); deben coincidir.
-- Un artículo programado para el futuro llega como `draft: true`, así que no se incluye hasta su hora.
+- **La generación falla con "killed" o se corta:** falta memoria; agrega swap o usa t3.medium.
+- **401 desde el CMS:** `BUILDER_API_KEY` distinta entre `cms-api` y `builder-api`.
+- **Builds lentos la primera vez:** descarga dependencias de npm; las siguientes son más rápidas.
