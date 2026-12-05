@@ -1,0 +1,12 @@
+.venv
+.env
+.git
+__pycache__
+*.pyc
+.pytest_cache
+tests
+workspace
+artifacts
+**/node_modules
+**/dist
+**/.astro
