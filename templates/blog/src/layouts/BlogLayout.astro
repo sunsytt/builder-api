@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 // BlogLayout.astro
 // Envuelve BaseLayout añadiendo lo específico de un artículo: encabezado
 // con metadatos, índice automático generado desde los headings del
@@ -82,14 +83,14 @@ const formattedDate = pubDate.toLocaleDateString('es-MX', {
     <nav class="mt-12 flex justify-between border-t border-border pt-6 text-sm" aria-label="Navegación entre artículos">
       {
         prevPost ? (
-          <a href={`/blog/${prevPost.slug}`} class="underline underline-offset-4 decoration-border hover:decoration-accent">
+          <a href={withBase(`/blog/${prevPost.slug}`)} class="underline underline-offset-4 decoration-border hover:decoration-accent">
             ← {prevPost.data.title}
           </a>
         ) : <span />
       }
       {
         nextPost && (
-          <a href={`/blog/${nextPost.slug}`} class="text-right underline underline-offset-4 decoration-border hover:decoration-accent">
+          <a href={withBase(`/blog/${nextPost.slug}`)} class="text-right underline underline-offset-4 decoration-border hover:decoration-accent">
             {nextPost.data.title} →
           </a>
         )

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 // CTA.astro
 ---
 
@@ -8,7 +9,7 @@
     Escríbeme si quieres platicar sobre Frontend Diary, Funlish o cualquiera
     de mis proyectos.
   </p>
-  <a href="/contacto" class="mt-6 inline-block underline underline-offset-4 decoration-border hover:decoration-accent">
+  <a href={withBase('/contacto')} class="mt-6 inline-block underline underline-offset-4 decoration-border hover:decoration-accent">
     Ir a contacto
   </a>
 </section>

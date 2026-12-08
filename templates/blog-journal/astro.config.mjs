@@ -7,8 +7,14 @@ import sitemap from '@astrojs/sitemap';
 // generar URLs absolutas correctas.
 const SITE_URL = process.env.SITE_URL || 'https://example.com';
 
+// Si la URL pública tiene ruta (ej. https://usuario.github.io/mi-repo), esa ruta es la base del sitio:
+// sin ella, el CSS, los scripts y los enlaces apuntarían a la raíz del dominio y no cargarían.
+const url = new URL(SITE_URL);
+const BASE = url.pathname.replace(/\/+$/, '') || '/';
+
 export default defineConfig({
-  site: SITE_URL,
+  site: url.origin,
+  base: BASE,
   integrations: [
     tailwind({
       // Aplicamos nuestros estilos base manualmente en global.css,

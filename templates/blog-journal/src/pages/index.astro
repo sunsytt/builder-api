@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Hero from '@components/Hero.astro';
 import ArticleCard from '@components/ArticleCard.astro';
@@ -26,7 +27,7 @@ const more = posts.slice(1);
   {
     featured && (
       <section class="mt-14 grid gap-8 lg:grid-cols-[1.7fr_1fr]">
-        <a href={`/blog/${featured.slug}`} class="group relative block min-h-[22rem] overflow-hidden rounded-3xl no-underline">
+        <a href={withBase(`/blog/${featured.slug}`)} class="group relative block min-h-[22rem] overflow-hidden rounded-3xl no-underline">
           <Cover src={featured.data.heroImage} alt={featured.data.title} title={featured.data.title} class="absolute inset-0 h-full w-full" />
           <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent" />
           <div class="absolute inset-x-0 bottom-0 p-6 text-cream md:p-8">
@@ -42,7 +43,7 @@ const more = posts.slice(1);
             {
               latest.map((p) => (
                 <li>
-                  <a href={`/blog/${p.slug}`} class="group flex items-center gap-4 no-underline">
+                  <a href={withBase(`/blog/${p.slug}`)} class="group flex items-center gap-4 no-underline">
                     <Cover src={p.data.heroImage} alt="" title={p.data.title} class="h-16 w-16 shrink-0 rounded-xl" />
                     <div>
                       <p class="text-sm font-medium leading-snug text-text-primary group-hover:text-accent">{p.data.title}</p>
@@ -64,7 +65,7 @@ const more = posts.slice(1);
         <div class="flex items-center justify-between">
           <h2 class="text-2xl">Seguir leyendo</h2>
           <div class="flex items-center gap-3">
-            <a href="/blog" class="mr-2 text-sm text-accent underline underline-offset-4">Ver todos</a>
+            <a href={withBase('/blog')} class="mr-2 text-sm text-accent underline underline-offset-4">Ver todos</a>
             <button type="button" data-dir="-1" aria-label="Anterior" class="h-9 w-9 rounded-full border border-azure text-ink hover:bg-blush/50">←</button>
             <button type="button" data-dir="1" aria-label="Siguiente" class="h-9 w-9 rounded-full border border-azure text-ink hover:bg-blush/50">→</button>
           </div>

@@ -1,14 +1,15 @@
 ---
+import { withBase } from '../lib/url';
 // Navbar.astro
 // Menú móvil con <details>/<summary>: sin JS y accesible por teclado.
 import site from '../data/site.json';
 
 const links = [
-  { href: '/', label: 'Inicio' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/proyectos', label: 'Proyectos' },
-  { href: '/sobre-mi', label: 'Sobre mí' },
-  { href: '/contacto', label: 'Contacto' },
+  { href: withBase('/'), label: 'Inicio' },
+  { href: withBase('/blog'), label: 'Blog' },
+  { href: withBase('/proyectos'), label: 'Proyectos' },
+  { href: withBase('/sobre-mi'), label: 'Sobre mí' },
+  { href: withBase('/contacto'), label: 'Contacto' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -16,14 +17,14 @@ const currentPath = Astro.url.pathname;
 
 <header class="border-b-2 border-azure bg-background">
   <nav class="container-page flex items-center justify-between py-4" aria-label="Principal">
-    <a href="/" class="font-heading text-xl font-semibold text-ink no-underline">
+    <a href={withBase('/')} class="font-heading text-xl font-semibold text-ink no-underline">
       {site.name}<span class="text-rose">✶</span>
     </a>
 
     <ul class="hidden items-center gap-8 text-xs font-semibold uppercase tracking-widest md:flex">
       {
         links.map((link) => {
-          const isActive = link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href);
+          const isActive = link.href === withBase('/') ? currentPath === '/' : currentPath.startsWith(link.href);
           return (
             <li>
               <a

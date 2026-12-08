@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 // ArticleCard.astro
 // Tarjeta suave (fondo surface, sin sombra) con portada, categoría, título y meta.
 import Cover from './Cover.astro';
@@ -13,7 +14,7 @@ const { title, description, pubDate, category, heroImage } = post.data;
 ---
 
 <a
-  href={`/blog/${post.slug}`}
+  href={withBase(`/blog/${post.slug}`)}
   class="group flex h-full flex-col rounded-2xl border border-border bg-surface p-3 no-underline transition-colors hover:border-azure"
 >
   <Cover src={heroImage} alt={title} title={title} class="aspect-[2/1] w-full rounded-xl" />

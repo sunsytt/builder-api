@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 // CTA.astro
 import site from '../data/site.json';
 ---
@@ -8,7 +9,7 @@ import site from '../data/site.json';
   <p class="mx-auto mt-3 max-w-prose text-text-secondary">
     Escríbeme si quieres platicar sobre {site.name} o cualquiera de mis proyectos.
   </p>
-  <a href="/contacto" class="mt-6 inline-block underline underline-offset-4 decoration-border hover:decoration-accent">
+  <a href={withBase('/contacto')} class="mt-6 inline-block underline underline-offset-4 decoration-border hover:decoration-accent">
     Ir a contacto
   </a>
 </section>

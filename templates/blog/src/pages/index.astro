@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Hero from '@components/Hero.astro';
 import TechList from '@components/TechList.astro';
@@ -30,7 +31,7 @@ const featuredProjects = projectsData
   <section class="border-t border-border py-14">
     <div class="flex items-baseline justify-between">
       <h2 class="text-2xl font-semibold">Artículos recientes</h2>
-      <a href="/blog" class="text-sm underline underline-offset-4 decoration-border hover:decoration-accent">Ver todos</a>
+      <a href={withBase('/blog')} class="text-sm underline underline-offset-4 decoration-border hover:decoration-accent">Ver todos</a>
     </div>
     {
       posts.length > 0 ? (

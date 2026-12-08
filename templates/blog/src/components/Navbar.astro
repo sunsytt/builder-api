@@ -1,15 +1,16 @@
 ---
+import { withBase } from '../lib/url';
 // Navbar.astro
 // Menú móvil implementado con <details>/<summary> en vez de JS + estado:
 // funciona sin hidratar nada, es accesible por teclado de forma nativa
 // y no añade JavaScript al bundle solo para abrir/cerrar un menú.
 
 const links = [
-  { href: '/', label: 'Inicio' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/proyectos', label: 'Proyectos' },
-  { href: '/sobre-mi', label: 'Sobre mí' },
-  { href: '/contacto', label: 'Contacto' },
+  { href: withBase('/'), label: 'Inicio' },
+  { href: withBase('/blog'), label: 'Blog' },
+  { href: withBase('/proyectos'), label: 'Proyectos' },
+  { href: withBase('/sobre-mi'), label: 'Sobre mí' },
+  { href: withBase('/contacto'), label: 'Contacto' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -17,7 +18,7 @@ const currentPath = Astro.url.pathname;
 
 <header class="border-b border-border">
   <nav class="container-page flex items-center justify-between py-5" aria-label="Principal">
-    <a href="/" class="font-heading text-lg font-semibold no-underline text-text-primary hover:text-accent">
+    <a href={withBase('/')} class="font-heading text-lg font-semibold no-underline text-text-primary hover:text-accent">
       front<span class="text-accent">/</span>diary
     </a>
 

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 // Hero.astro
 // El brief pide abrir con lo más característico del sujeto: en vez de un
 // título+gradiente genérico, mostramos qué se está construyendo ahora
@@ -19,10 +20,10 @@
       que he estado practicado ultimamente.
     </p>
     <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-      <a href="/blog" class="underline underline-offset-4 decoration-border hover:decoration-accent">
+      <a href={withBase('/blog')} class="underline underline-offset-4 decoration-border hover:decoration-accent">
         Leer el blog
       </a>
-      <a href="/proyectos" class="underline underline-offset-4 decoration-border hover:decoration-accent">
+      <a href={withBase('/proyectos')} class="underline underline-offset-4 decoration-border hover:decoration-accent">
         Ver proyectos
       </a>
     </div>
